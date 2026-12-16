@@ -1,0 +1,44 @@
+[
+  {
+    "id": "car-001",
+    "brand": "Chevrolet",
+    "model": "Malibu",
+    "year": 2019,
+    "mileage": 85000,
+    "color": "Qora",
+    "fuel": "Benzin",
+    "gearbox": "Avtomat",
+    "engineVolume": "2.0",
+    "bodyType": "Sedan",
+    "image": "/images/cars/car-001.webp",
+    "videoUrl": ""
+  },
+  {
+    "id": "car-002",
+    "brand": "Kia",
+    "model": "K5",
+    "year": 2021,
+    "mileage": 42000,
+    "color": "Oq",
+    "fuel": "Benzin",
+    "gearbox": "Avtomat",
+    "engineVolume": "2.5",
+    "bodyType": "Sedan",
+    "image": "/images/cars/car-002.webp",
+    "videoUrl": "https://www.kiamedia.com/us/es/media/videos/16338/kia-k5-unveil"
+  },
+  {
+    "id": "car-003",
+    "brand": "Hyundai",
+    "model": "Sonata",
+    "year": 2020,
+    "mileage": 61500,
+    "color": "Kulrang",
+    "fuel": "Benzin",
+    "gearbox": "Avtomat",
+    "engineVolume": "2.5",
+    "bodyType": "Sedan",
+    "image": "/images/cars/car-003.webp",
+    "videoUrl": "https://www.youtube.com/watch?v=Ug0A5fVY1pA"
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "brand": "INOMARKA",
+  "title": "INOMARKA — Каталог автомобилей",
+  "description": "Каталог INOMARKA. Выбирайте автомобили, сравнивайте характеристики и связывайтесь с нами в Instagram.",
+  "skip": "Перейти к каталогу",
+  "navigation": "Основная навигация",
+  "language": "Выберите язык",
+  "languages": { "uz": "UZ", "ru": "RU", "en": "EN" },
+  "instagram": "Instagram",
+  "telegram": "Telegram",
+  "telegramPending": "Адрес Telegram пока не указан",
+  "catalog": "Каталог",
+  "heroEyebrow": "ПРОДАЖА АВТОМОБИЛЕЙ",
+  "heroTitle": "Выберите",
+  "heroAccent": "свой путь.",
+  "heroDescription": "Найдите подходящий автомобиль. Посмотрите модели, сравните характеристики и свяжитесь с нами.",
+  "heroAction": "Смотреть каталог",
+  "catalogTitle": "Каталог автомобилей",
+  "results": {
+    "one": "{count} автомобиль", "few": "{count} автомобиля",
+    "many": "{count} автомобилей", "other": "{count} автомобиля"
+  },
+  "searchLabel": "Поиск по марке или модели",
+  "searchPlaceholder": "Поиск по марке или модели",
+  "clearSearch": "Очистить поиск",
+  "emptyTitle": "Автомобили не найдены",
+  "emptyDescription": "Проверьте название марки или модели и попробуйте ещё раз.",
+  "emptyCatalog": "Автомобили появятся здесь после добавления в каталог.",
+  "details": "Подробнее о {name}",
+  "close": "Закрыть",
+  "imageAlt": "Автомобиль {name}",
+  "imageMissing": "Нет фотографии",
+  "video": "Видео",
+  "contact": "Связаться",
+  "km": "км",
+  "litre": "л",
+  "specs": {
+    "year": "Год выпуска", "mileage": "Пробег", "color": "Цвет",
+    "fuel": "Топливо", "gearbox": "Коробка передач",
+    "engineVolume": "Объём двигателя", "bodyType": "Тип кузова"
+  },
+  "values": {
+    "Qora": "Чёрный", "Oq": "Белый", "Kulrang": "Серый",
+    "Benzin": "Бензин", "Dizel": "Дизель", "Gibrid": "Гибрид", "Elektr": "Электро",
+    "Avtomat": "Автомат", "Mexanika": "Механика",
+    "Sedan": "Седан", "Krossover": "Кроссовер", "Xetchbek": "Хэтчбек", "Kupe": "Купе"
+  },
+  "copyright": "© {year} INOMARKA. Все права защищены."
+}
