@@ -126,6 +126,10 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
 .icon-link:hover { color: var(--color-lilac); border-color: var(--color-lilac); }
 
 .hero {
+  --hero-scroll: 0;
+  --hero-shadow-y: 75%;
+  --vehicle-drift: -3%;
+  --vehicle-zoom: 0.11;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -133,14 +137,65 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
   background: #0a0910;
 }
 
-.hero-image {
+.hero-media {
   position: absolute;
   inset: auto 0 0;
   z-index: -2;
   width: 100%;
   height: clamp(246px, 77vw, 390px);
+  pointer-events: none;
+}
+
+.hero-image, .hero-layers, .hero-vehicle, .hero-light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-image {
   object-fit: cover;
   object-position: 53% 55%;
+}
+
+.hero-layers { visibility: hidden; opacity: 0; background: #0a0910; }
+.hero-layers.is-ready {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 240ms ease-out;
+}
+
+.hero-backdrop {
+  transform: translateY(calc(3% * var(--hero-scroll))) scale(calc(1 + 0.07 * var(--hero-scroll)));
+}
+
+.hero-vehicle {
+  transform-origin: 56% 70%;
+  transform: translate(calc(var(--vehicle-drift) * var(--hero-scroll)), calc(11% * var(--hero-scroll)))
+    scale(calc(1 + var(--vehicle-zoom) * var(--hero-scroll)));
+}
+
+.hero-vehicle-shadow {
+  position: absolute;
+  inset: calc(var(--hero-shadow-y) - 7%) 7% auto 12%;
+  height: 13%;
+  background: radial-gradient(ellipse, #030207d9 4%, #03020778 43%, transparent 74%);
+  transform: rotate(-3deg);
+}
+
+.hero-light {
+  background: radial-gradient(ellipse 43% 18% at 58% 73%, #a447eb48, transparent 92%);
+  opacity: calc(0.12 + 0.62 * var(--hero-scroll));
+  transform: translateX(calc(-17% * var(--hero-scroll)));
+}
+
+.hero-layers.is-ready .hero-vehicle {
+  animation: vehicle-arrive 900ms cubic-bezier(0.2, 0.65, 0.23, 1) both;
+}
+
+@keyframes vehicle-arrive {
+  from { translate: 3% 2%; opacity: 0.72; }
+  to { translate: 0; opacity: 1; }
 }
 
 .hero::after {
@@ -477,7 +532,9 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
   .header-actions { justify-self: end; gap: 14px; }
   .language-picker button { min-width: 35px; }
   .hero-inner { min-height: 490px; align-items: center; padding-block: 42px 54px; }
-  .hero-image { inset: 0 0 0 auto; width: 83%; height: 100%; object-position: 64% 50%; }
+  .hero { --vehicle-drift: -7%; --vehicle-zoom: 0.17; }
+  .hero-media { inset: 0 0 0 auto; width: 83%; height: 100%; }
+  .hero-image { object-position: 64% 50%; }
   .hero::after {
     background: linear-gradient(90deg, #0b0b0f 7%, #0b0b0f 19%, #0b0b0fbb 37%, #0b0b0f16 68%),
       linear-gradient(0deg, #0b0b0fa8, transparent 34%);
@@ -501,9 +558,11 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
 }
 
 @media (min-width: 1024px) {
+  .hero { --hero-shadow-y: 82%; }
   .shell { width: min(100% - 96px, 1232px); }
   .hero-inner { min-height: clamp(490px, 37vw, 555px); }
-  .hero-image { width: 78%; object-position: 60% 55%; }
+  .hero-media { width: 78%; }
+  .hero-image { object-position: 60% 55%; }
   .hero-description { margin-top: 23px; }
   .hero-eyebrow { margin-bottom: 20px; font-size: 0.75rem; }
   .primary-button { min-height: 51px; margin-top: 30px; padding-inline: 21px; }
@@ -521,5 +580,6 @@ a, button, input { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0s !important; }
+  .hero-layers { display: none; }
   .car-card:is(:hover, :focus-within) .car-media img { transform: none; }
 }
